@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>강태경 | Portfolio (OOP 개선 버전)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Taekyung Kang — Portfolio</h1>
+    <p>Computer Engineering | OOP 기반 프로젝트·활동 관리 및 탐색 모듈</p>
+  </header>
+
+  <main class="container">
+    <!-- 검색 / 필터 / 정렬 컨트롤 -->
+    <section class="controls" aria-label="탐색 조건">
+      <div class="control-row">
+        <input type="text" id="search-input" placeholder="제목, 내용, 태그 검색..." />
+        <select id="category-select">
+          <option value="all">전체 분류</option>
+          <option value="project">프로젝트 (Project)</option>
+          <option value="activity">활동/경력 (Activity)</option>
+        </select>
+        <select id="sort-select">
+          <option value="newest">최신순 (시작일)</option>
+          <option value="oldest">오래된순 (시작일)</option>
+        </select>
+        <button type="button" id="reset-btn" class="btn-secondary">조건 초기화</button>
+      </div>
+      <div id="tag-filters" class="tag-filters"></div>
+      <div class="status-bar">
+        <span id="result-count"></span>
+        <button type="button" id="run-tests-btn" class="btn-outline">자동 검증 테스트 실행</button>
+      </div>
+    </section>
+
+    <!-- 테스트 결과 출력 영역 -->
+    <section id="test-results" class="test-results hidden"></section>
+
+    <!-- 프로젝트·활동 목록 -->
+    <section id="item-list" class="item-list" aria-live="polite"></section>
+
+    <!-- 새 항목 추가 폼 (유효성 규칙 검증 확인용) -->
+    <section class="add-section">
+      <h2>새 프로젝트 / 활동 추가</h2>
+      <form id="add-item-form" class="add-form">
+        <div class="form-grid">
+          <input type="text" id="input-id" placeholder="고유 ID (예: proj-04)" required />
+          <input type="text" id="input-title" placeholder="제목 (필수)" />
+          <select id="input-category">
+            <option value="project">프로젝트</option>
+            <option value="activity">활동/경력</option>
+          </select>
+          <input type="text" id="input-start" placeholder="시작일 (YYYY-MM)" required />
+          <input type="text" id="input-end" placeholder="종료일 (YYYY-MM 또는 present)" required />
+          <input type="text" id="input-tags" placeholder="태그 (쉼표 구분, 예: Python, AI)" />
+        </div>
+        <input type="text" id="input-summary" placeholder="한 줄 요약" required />
+        <textarea id="input-details" rows="3" placeholder="상세 설명 (카드 펼침 시 표시)"></textarea>
+        <button type="submit" class="btn-primary">항목 등록</button>
+      </form>
+      <p id="feedback-message" class="feedback"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="tests.js"></script>
+</body>
+</html>
